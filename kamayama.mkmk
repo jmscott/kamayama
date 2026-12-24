@@ -39,6 +39,7 @@ COMPILEs="
 "
 
 LIBs="
+	sync-geonames.sql
 "
 
 #  Uncoment to create bin/ directory
