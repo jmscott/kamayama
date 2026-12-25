@@ -40,6 +40,45 @@ COMMENT ON DOMAIN fftext_15
   	'Text from a filled in form field of max length 15 chars'
 ;
 
+CREATE OR REPLACE FUNCTION scrub_fftext(txt text) RETURNS text AS
+$$
+  DECLARE
+  	scrubbed text;
+  BEGIN
+	SELECT
+		regexp_replace(rtrim(ltrim(txt)), '[[:space:]][[:space:]]+', '')
+		INTO scrubbed
+	;
+	RETURN scrubbed;
+  END;
+$$
+  STRICT
+  LANGUAGE plpgsql
+  IMMUTABLE
+;
+COMMENT ON FUNCTION scrub_fftext(text)
+  IS
+        'Scrub text so suitable for any fftext type'
+;
+
+CREATE OR REPLACE FUNCTION is_fftext_15(text) RETURNS bool AS
+  $$
+  BEGIN
+	PERFORM $1::kamayama.fftext_15;
+	RETURN true;
+  EXCEPTION WHEN others THEN
+        RETURN false;
+  END;
+  $$
+  STRICT
+  LANGUAGE plpgsql
+  IMMUTABLE
+;
+COMMENT ON FUNCTION is_fftext_15(text)
+  IS
+        'Is a text value a fftext_15 value'
+;
+
 DROP DOMAIN IF EXISTS csvtext_15 CASCADE;
 CREATE DOMAIN csvtext_15 AS text CHECK (
 	length(value) BETWEEN 0 AND 15
@@ -57,20 +96,20 @@ COMMENT ON DOMAIN csvtext_15
   	'Text from a csv of max length 15 chars'
 ;
 
-CREATE OR REPLACE FUNCTION frisk_csvtext_15(text) RETURNS bool AS
+CREATE OR REPLACE FUNCTION is_csvtext_15(text) RETURNS bool AS
 $$
   BEGIN
 	PERFORM $1::kamayama.csvtext_15;
-	return true;
+	RETURN true;
   EXCEPTION WHEN others THEN
-        return false;
+        RETURN false;
   END;
 $$
   STRICT
   LANGUAGE plpgsql
   IMMUTABLE
 ;
-COMMENT ON FUNCTION frisk_csvtext_15(text)
+COMMENT ON FUNCTION is_csvtext_15(text)
   IS
         'Is a text value a csvtext_15 value'
 ;
@@ -90,6 +129,24 @@ COMMENT ON DOMAIN fftext_31
   	'Text from a form field or csv of max length 31 chars'
 ;
 
+CREATE OR REPLACE FUNCTION is_fftext_31(text) RETURNS bool AS
+$$
+  BEGIN
+	PERFORM $1::kamayama.fftext_31;
+	RETURN true;
+  EXCEPTION WHEN others THEN
+        RETURN false;
+  END;
+$$
+  STRICT
+  LANGUAGE plpgsql
+  IMMUTABLE
+;
+COMMENT ON FUNCTION is_fftext_31(text)
+  IS
+        'Is a text value a fftext_31 value'
+;
+
 DROP DOMAIN IF EXISTS csvtext_31 CASCADE;
 CREATE DOMAIN csvtext_31 AS text CHECK (
 	length(value) BETWEEN 0 AND 31
@@ -106,20 +163,20 @@ COMMENT ON DOMAIN csvtext_31
   	'Text from a csv of max length 31 chars'
 ;
 
-CREATE OR REPLACE FUNCTION frisk_csvtext_31(text) RETURNS bool AS
+CREATE OR REPLACE FUNCTION is_csvtext_31(text) RETURNS bool AS
 $$
   BEGIN
 	PERFORM $1::kamayama.csvtext_31;
-	return true;
+	RETURN true;
   EXCEPTION WHEN others THEN
-        return false;
+        RETURN false;
   END;
 $$
   STRICT
   LANGUAGE plpgsql
   IMMUTABLE
 ;
-COMMENT ON FUNCTION frisk_csvtext_31(text)
+COMMENT ON FUNCTION is_csvtext_31(text)
   IS
         'Is a text value a csvtext_31 value'
 ;
@@ -139,6 +196,24 @@ COMMENT ON DOMAIN fftext_63
   	'Text from a filled in form field max length 63 chars'
 ;
 
+CREATE OR REPLACE FUNCTION is_fftext_63(text) RETURNS bool AS
+$$
+  BEGIN
+	PERFORM $1::kamayama.fftext_63;
+	RETURN true;
+  EXCEPTION WHEN others THEN
+        RETURN false;
+  END;
+$$
+  STRICT
+  LANGUAGE plpgsql
+  IMMUTABLE
+;
+COMMENT ON FUNCTION is_fftext_63(text)
+  IS
+        'Is a text value a fftext_63 value'
+;
+
 DROP DOMAIN IF EXISTS csvtext_63 CASCADE;
 CREATE DOMAIN csvtext_63 AS text CHECK (
 	length(value) BETWEEN 0 AND 63
@@ -155,20 +230,20 @@ COMMENT ON DOMAIN csvtext_63
   	'Text from a csv of max length 63 chars'
 ;
 
-CREATE OR REPLACE FUNCTION frisk_csvtext_63(text) RETURNS bool AS
+CREATE OR REPLACE FUNCTION is_csvtext_63(text) RETURNS bool AS
 $$
   BEGIN
 	PERFORM $1::kamayama.csvtext_63;
-	return true;
+	RETURN true;
   EXCEPTION WHEN others THEN
-        return false;
+        RETURN false;
   END;
 $$
   STRICT
   LANGUAGE plpgsql
   IMMUTABLE
 ;
-COMMENT ON FUNCTION frisk_csvtext_63(text)
+COMMENT ON FUNCTION is_csvtext_63(text)
   IS
         'Is a text value a csvtext_63 value'
 ;
@@ -188,6 +263,24 @@ COMMENT ON DOMAIN fftext_127
   	'Text from a filled in field form field max length 127 chars'
 ;
 
+CREATE OR REPLACE FUNCTION is_fftext_127(text) RETURNS bool AS
+$$
+  BEGIN
+	PERFORM $1::kamayama.fftext_127;
+	RETURN true;
+  EXCEPTION WHEN others THEN
+        RETURN false;
+  END;
+$$
+  STRICT
+  LANGUAGE plpgsql
+  IMMUTABLE
+;
+COMMENT ON FUNCTION is_fftext_127(text)
+  IS
+        'Is a text value a fftext_127 value'
+;
+
 DROP DOMAIN IF EXISTS csvtext_127 CASCADE;
 CREATE DOMAIN csvtext_127 AS text CHECK (
 	length(value) BETWEEN 0 AND 127
@@ -204,20 +297,20 @@ COMMENT ON DOMAIN csvtext_127
   	'Text from a csv of max length 127 chars'
 ;
 
-CREATE OR REPLACE FUNCTION frisk_csvtext_127(text) RETURNS bool AS
+CREATE OR REPLACE FUNCTION is_csvtext_127(text) RETURNS bool AS
 $$
   BEGIN
 	PERFORM $1::kamayama.csvtext_127;
-	return true;
+	RETURN true;
   EXCEPTION WHEN others THEN
-        return false;
+        RETURN false;
   END;
 $$
   STRICT
   LANGUAGE plpgsql
   IMMUTABLE
 ;
-COMMENT ON FUNCTION frisk_csvtext_127(text)
+COMMENT ON FUNCTION is_csvtext_127(text)
   IS
         'Is a text value a csvtext_127 value'
 ;
@@ -237,6 +330,24 @@ COMMENT ON DOMAIN fftext_255
   	'Text from a filled in form field of max length 255 chars'
 ;
 
+CREATE OR REPLACE FUNCTION is_fftext_127(text) RETURNS bool AS
+$$
+  BEGIN
+	PERFORM $1::kamayama.fftext_127;
+	RETURN true;
+  EXCEPTION WHEN others THEN
+        RETURN false;
+  END;
+$$
+  STRICT
+  LANGUAGE plpgsql
+  IMMUTABLE
+;
+COMMENT ON FUNCTION is_fftext_127(text)
+  IS
+        'Is a text value a fftext_127 value'
+;
+
 DROP DOMAIN IF EXISTS csvtext_255 CASCADE;
 CREATE DOMAIN csvtext_255 AS text CHECK (
 	length(value) BETWEEN 0 AND 255
@@ -253,20 +364,20 @@ COMMENT ON DOMAIN csvtext_255
   	'Text from a csv of max length 255 chars'
 ;
 
-CREATE OR REPLACE FUNCTION frisk_csvtext_255(text) RETURNS bool AS
+CREATE OR REPLACE FUNCTION is_csvtext_255(text) RETURNS bool AS
 $$
   BEGIN
 	PERFORM $1::kamayama.csvtext_255;
-	return true;
+	RETURN true;
   EXCEPTION WHEN others THEN
-        return false;
+        RETURN false;
   END;
 $$
   STRICT
   LANGUAGE plpgsql
   IMMUTABLE
 ;
-COMMENT ON FUNCTION frisk_csvtext_255(text)
+COMMENT ON FUNCTION is_csvtext_255(text)
   IS
         'Is a text value a csvtext_255 value'
 ;
@@ -413,17 +524,115 @@ CREATE TABLE golang_net_url_Query_Values
 			REFERENCES golang_net_url_Query
 );
 
-DROP TABLE IF EXISTS geon_cities500 CASCADE;
-CREATE TABLE geon_cities500
+DROP TABLE IF EXISTS geon_featureCodes_en CASCADE;
+CREATE TABLE geon_featureCodes_en 
 (
-	
-	insert_time	kamatime
-				DEFAULT now()
-				NOT NULL
+	class_code	text CHECK (
+				class_code ~ '^[A-Z][.][A-Z0-9]{1,10}$'
+			) PRIMARY KEY,
+	short_name	fftext_63,
+	description	fftext_255,
+
+	feature_class	text
+			  GENERATED ALWAYS AS (
+			  	substring(class_code FROM 1 FOR 1)
+			  ) STORED
+			  NOT NULL,
+
+	feature_code	text
+			  GENERATED ALWAYS AS (
+			  	substring(class_code FROM 3)
+			  ) STORED
+			  UNIQUE
+			  NOT NULL,
+	UNIQUE		(feature_class, feature_code),
+
+	insert_time	kamatime,
+	update_time	kamatime
 );
-COMMENT ON TABLE geon_cities500
+COMMENT ON TABLE geon_featureCodes_en
   IS
-  	'The contents of all cities with population < 500 from geonames.org'
+  	'Feature codes (featureCodes_en.txt) from geonames.org'
+;
+CREATE TRIGGER geon_featureCodes_en
+    BEFORE UPDATE ON geon_featureCodes_en
+    FOR EACH ROW
+    EXECUTE FUNCTION update_update_time()
+;
+
+DROP TABLE IF EXISTS geon_countryInfo CASCADE;
+CREATE TABLE geon_countryInfo
+(
+	iso		text CHECK (
+				iso ~ '^[A-Z][A-Z]$'
+			) PRIMARY KEY,
+	iso3		text CHECK (
+				iso3 ~ '^[A-Z][A-Z][A-Z]$'
+			) UNIQUE NOT NULL,
+	iso_numeric	text CHECK (
+				iso_numeric ~ '^[0-9][0-9][0-9]$'
+				OR
+				iso_numeric = '0'
+			) UNIQUE NOT NULL,
+	fips		text CHECK (
+				fips ~ '^[A-Z][A-Z]$'
+				OR
+				fips = ''
+			) NOT NULL,
+	country		fftext_63,
+	capital		csvtext_63,
+
+	area_sq_km	integer CHECK (
+				area_sq_km >= 0
+				AND
+				area_sq_km < 150*1000*1000
+			) NOT NULL,
+
+	population	integer CHECK (
+				population >= 0
+			),
+	continent	text CHECK (
+				continent IN (
+					'AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA'
+				)
+			) NOT NULL,
+	tld		text CHECK (
+				tld ~ '[.][a-z][a-z]'
+				OR
+				tld = ''
+			) NOT NULL,
+	currency_code	text CHECK (
+				currency_code ~ '^[A-Z][A-Z][A-Z]$'
+				OR
+				currency_code = ''
+			) NOT NULL,
+	currency_name	csvtext_63,
+	phone		csvtext_31,
+	postal_code_format	csvtext_127,
+	postal_code_regex	csvtext_255,
+	languages	csvtext_255,
+	geonameid	integer CHECK (
+				geonameid > 0
+			) NOT NULL,
+	neighbours	csvtext_63 CHECK (
+				neighbours ~ '^[A-Za-z, .]+$'
+				OR
+				neighbours = ''
+			),
+	equivalent_fips_code text CHECK (
+				equivalent_fips_code ~ '^[A-Z]{0,7}$'
+				OR
+				equivalent_fips_code = ''
+			) NOT NULL,
+			
+	insert_time	kamatime,
+	update_time	kamatime
+);
+
+CREATE TRIGGER utrg_geon_countryInfo
+    BEFORE UPDATE ON geon_featureCodes_en
+    FOR EACH ROW
+    EXECUTE FUNCTION update_update_time()
 ;
 
 COMMIT TRANSACTION;
