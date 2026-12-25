@@ -629,7 +629,7 @@ CREATE TABLE geon_countryInfo
 	update_time	kamatime
 );
 
-CREATE TRIGGER utrg_geon_countryInfo
+CREATE TRIGGER trig_geon_countryInfo
     BEFORE UPDATE ON geon_featureCodes_en
     FOR EACH ROW
     EXECUTE FUNCTION update_update_time()
